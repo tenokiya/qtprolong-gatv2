@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: If you use this software, please cite it.
-title: QT Prolongation Risk Predictor (GATv2)
+message: "If you use this software, please cite it as below."
+title: "QT Prolongation Risk Predictor (GATv2)"
 authors:
   - family-names: Enokiya
     given-names: Tomoyuki
-version: 1.0.0
-date-released: 2025-11-10
-license: MIT
-doi: ""
+version: "1.0.0"
+date-released: "2025-11-10"
+repository-code: "https://github.com/tenokiya/qtprolong-gatv2"
+license: "MIT"
