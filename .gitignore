@@ -24,3 +24,4 @@ faers_sensitivity_outputs/
 *.swp
 .idea/
 .vscode/
+!models/gatv2_best.pt
