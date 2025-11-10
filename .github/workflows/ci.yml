@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r env/requirements.txt
+      - run: python scripts/04_infer.py --smiles data/example_smiles.csv -o preds.csv
+      - run: python - <<'PY'
+import pandas as pd
+df = pd.read_csv("preds.csv")
+assert {"SMILES","p_hat","label_at_threshold"}.issubset(df.columns)
+print("Smoke test OK. Rows:", len(df))
+PY
