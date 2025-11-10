@@ -25,3 +25,5 @@ faers_sensitivity_outputs/
 .idea/
 .vscode/
 !models/gatv2_best.pt
+preds*.csv
+preds*.json
