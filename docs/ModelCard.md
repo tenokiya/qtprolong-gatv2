@@ -1,22 +1,37 @@
-# Model Card — QT Prolongation Risk Predictor (GATv2)
+# Model Card — QT Prolongation Risk (GATv2)
 
-## Intended Use
-- Early discovery prioritization, analog ranking, assay re-testing prioritization.
-- **Not for clinical decision making.**
+## 1. Intended Use
+- **Task**: Binary risk scoring for QT prolongation (structure-based).
+- **Audience**: Research use by computational pharmacology / toxicology teams.
+- **Out-of-scope**: Clinical decision-making or individual patient care.
 
-## Training Data (概要)
-- Structure-based features from SMILES; labels from in vitro hERG (AID 1671200) + FAERS-derived PT sets (Narrow/Broad/Original) [※MedDRAは同梱せず再構築スクリプトで対応].
+## 2. Data & Labels (high-level)
+- In vitro hERG (PubChem AID 1671200) and pharmacovigilance FAERS-derived labels (sensitivity analyses: SMQ-Narrow / SMQ-Broad / VT/VF inclusion) [summary only; raw DB not redistributed].
 
-## Performance (要約)
-- ROC-AUC/PR-AUC（交差検証）・外部検証の要約値を後日追記。
+## 3. Model
+- Architecture: GATv2 (PyTorch Geometric).
+- Input: Canonical SMILES → molecular graph featurization.
+- Output: Probability `p_hat` (0–1). Default operating point: Youden-optimal on internal validation [note thresholds may shift by cohort].
 
-## Limitations / Risks
-- Label noise (FAERS), domain shift on novel chemotypes, 2D表現（曝露未考慮）。
+## 4. Metrics (internal)
+- ROC-AUC / PR-AUC on 5-fold CV [summaries; exact numbers see `results/metrics_table.csv` in paper SI].
 
-## How to Reproduce
-1) `env/requirements.txt` をインストール
-2) 重み `models/gatv2_best.pt` を配置（LFS/Release/Zenodo経由）
-3) `python scripts/04_infer.py --smiles data/example_smiles.csv --weights models/gatv2_best.pt -o preds.csv`
+## 5. Limitations / Risks
+- Label noise (pharmacovigilance under/over-reporting).
+- Chemical domain of applicability (DoA) bounded by training chemistry.
+- **Not** a clinical diagnostic: use for research prioritization only.
 
-## Data & Licensing
-- MedDRA 語彙は**同梱しない**（ユーザ側で再構築）。重みの再配布条件は `models/LICENSE_WEIGHTS` を参照。
+## 6. Ethical & Safety Considerations
+- Potential for misuse if treated as a definitive safety signal.
+- Recommend orthogonal evidence: in vitro/ in vivo / clinical signals.
+
+## 7. How to Reproduce Inference
+See README “Quickstart (Colab/Conda)”.
+
+## 8. License & Weights
+- Code: MIT.
+- Weights: distributed via Git LFS / Release; redistribution terms follow repository LICENSE unless otherwise noted.
+
+## 9. Citation
+See `CITATION.cff`.
+
